@@ -39,7 +39,13 @@ And from those:
 
 ## Install
 
-Not on crates.io yet. Add it from Git:
+For JavaScript (browser or Node), from npm:
+
+```sh
+npm install aep-facts
+```
+
+For Rust, it's not on crates.io yet. Add it from Git:
 
 ```toml
 [dependencies]
@@ -94,7 +100,13 @@ cargo run --example inspect -- v1.aep v2.aep          # what changed from v1 to 
 
 ### In the browser (WebAssembly)
 
-The same reader builds for the browser, at about 130 KB. A file of 27 MB reads in about 40 ms.
+The npm package is the same reader built for the browser, at about 130 KB (58 KB compressed). A file of 27 MB reads in about 40 ms. It comes with TypeScript types for everything it returns (`Inspected`, `AepInfo`, `Compared`…).
+
+```js
+import init, { inspect, compare } from "aep-facts"
+```
+
+To build it yourself:
 
 ```sh
 rustup target add wasm32-unknown-unknown
@@ -102,10 +114,10 @@ cargo install wasm-pack
 wasm-pack build --target web --release --features wasm
 ```
 
-That writes a `pkg/` folder (the `.wasm`, its JavaScript and TypeScript types) to use from a web page:
+That writes a `pkg/` folder (the `.wasm`, its JavaScript and TypeScript types). Using it:
 
 ```js
-import init, { inspect, compare } from "./pkg/aep_facts.js"
+import init, { inspect, compare } from "aep-facts"   // or "./pkg/aep_facts.js"
 
 await init()
 const bytes = new Uint8Array(await file.arrayBuffer())   // a File from a drop or <input type="file">
@@ -176,6 +188,19 @@ Before sending a change:
 cargo test
 cargo clippy --all-targets
 ```
+
+## Releasing
+
+1. Set the new version in `Cargo.toml`, and move the changes under a `## <version> (<date>)` heading in `CHANGELOG.md`.
+2. Commit, tag and push:
+
+   ```sh
+   git tag v0.2.0 && git push --follow-tags
+   ```
+
+The **Release** workflow then checks the tag matches `Cargo.toml` and runs the tests and Clippy. It builds the WebAssembly package and creates the GitHub release, with the npm package (`.tgz`) and the `.wasm` attached and that version's changelog as the notes. Last, it publishes to npm.
+
+Publishing to npm needs an npm access token, saved as the repository secret `NPM_TOKEN`. Without it, everything else still runs and npm is skipped. Running the workflow by hand ("Run workflow" on the Actions tab) builds and checks without releasing; the package is kept as a download on the run.
 
 ## Where it came from
 
