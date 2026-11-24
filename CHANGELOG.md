@@ -11,3 +11,4 @@ First version, split out of [Murre](https://github.com/vigsdev/murre-app).
 - Effects (match names), fonts (PostScript names) and the Render Queue (comp, output module, file name, folder).
 - `compare` two versions, and `summary` for a project's main format.
 - `inspect` example: a readable summary, `--json`, or what changed between two files.
+- A browser build (feature `wasm`): `inspect(bytes)`, `compare(older, newer)` and `version()` for JavaScript, through `wasm-pack`.

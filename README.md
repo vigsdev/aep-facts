@@ -46,7 +46,7 @@ Not on crates.io yet. Add it from Git:
 aep-facts = { git = "https://github.com/vigsdev/aep-facts" }
 ```
 
-Rust 1.88 or newer. Dependencies: `serde` and `serde_json`.
+Rust 1.88 or newer. Dependencies: `serde` and `serde_json` (plus `wasm-bindgen` and `serde-wasm-bindgen` with the `wasm` feature).
 
 ## Use
 
@@ -91,6 +91,31 @@ cargo run --example inspect -- project.aep            # a readable summary
 cargo run --example inspect -- --json project.aep     # everything, as JSON
 cargo run --example inspect -- v1.aep v2.aep          # what changed from v1 to v2
 ```
+
+### In the browser (WebAssembly)
+
+The same reader builds for the browser, at about 130 KB. A file of 27 MB reads in about 40 ms.
+
+```sh
+rustup target add wasm32-unknown-unknown
+cargo install wasm-pack
+wasm-pack build --target web --release --features wasm
+```
+
+That writes a `pkg/` folder (the `.wasm`, its JavaScript and TypeScript types) to use from a web page:
+
+```js
+import init, { inspect, compare } from "./pkg/aep_facts.js"
+
+await init()
+const bytes = new Uint8Array(await file.arrayBuffer())   // a File from a drop or <input type="file">
+const { info, summary } = inspect(bytes)                 // throws if it isn't an .aep
+console.log(info.savedWith, summary?.width, summary?.height)
+
+const { changes, sameProject, savedFromOlder } = compare(olderBytes, newerBytes)
+```
+
+Nothing leaves the browser: the page reads the file and passes its bytes in. Fields are camelCase, missing values are `null`. Use `--target nodejs` for Node.
 
 ## What's in the API
 

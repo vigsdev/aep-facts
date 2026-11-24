@@ -30,6 +30,8 @@ mod compare;
 mod container;
 pub mod lineage;
 mod summary;
+#[cfg(feature = "wasm")]
+mod wasm;
 mod xmp;
 
 pub use compare::{VersionDiff, compare};
