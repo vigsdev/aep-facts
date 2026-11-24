@@ -1,0 +1,13 @@
+# Changelog
+
+## 0.1.0 (unreleased)
+
+First version, split out of [Murre](https://github.com/vigsdev/murre-app).
+
+- Read the After Effects version and build that saved a project, Beta or not, Mac or Windows, and when it was created and saved.
+- Read the document ids that link a file to the one it was saved from (`lineage`).
+- Comps: id, name, bin, size, frame rate, duration, layer count, and how many other comps use each one.
+- Footage items: files, solids and placeholders, with bin, path, size and how many layers use each one.
+- Effects (match names), fonts (PostScript names) and the Render Queue (comp, output module, file name, folder).
+- `compare` two versions, and `summary` for a project's main format.
+- `inspect` example: a readable summary, `--json`, or what changed between two files.

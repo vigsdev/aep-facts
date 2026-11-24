@@ -1,0 +1,6 @@
+/target
+.DS_Store
+
+# Real After Effects projects hold other people's work and file paths: never commit them.
+*.aep
+*.aepx

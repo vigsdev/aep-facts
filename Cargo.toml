@@ -1,0 +1,18 @@
+[package]
+name = "aep-facts"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Read-only facts from Adobe After Effects project files (.aep): the version that saved it, its save history, comps, footage, effects and fonts."
+license = "MIT"
+repository = "https://github.com/vigsdev/aep-facts"
+readme = "README.md"
+keywords = ["after-effects", "aep", "motion-design", "parser"]
+categories = ["parser-implementations", "multimedia"]
+# Not on crates.io yet; use it from Git.
+publish = false
+exclude = ["*.aep", "*.aepx"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
