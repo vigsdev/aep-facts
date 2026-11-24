@@ -3,7 +3,9 @@
 #   2. builds the WebAssembly package with wasm-pack
 #   3. creates the GitHub release with the npm package (.tgz) and the .wasm attached,
 #      using that version's section of CHANGELOG.md as the notes
-#   4. publishes to npm as `aep-facts`, if the NPM_TOKEN secret is set (skipped otherwise)
+#   4. publishes to npm as `aep-facts` through npm's trusted publishing: npm trusts this workflow, so there's no
+#      token to store and no one-time code to type. Set up once on npmjs.com: aep-facts → Settings → Trusted
+#      Publisher → GitHub Actions, repository vigsdev/aep-facts, workflow release.yml.
 #
 # "Run workflow" by hand builds and checks everything without releasing or publishing.
 name: Release
@@ -15,13 +17,12 @@ on:
 
 permissions:
   contents: write # create the GitHub release
-  id-token: write # npm provenance: a public record that the package was built from this repo
+  id-token: write # trusted publishing to npm, and provenance: a public record that the package was built here
 
 jobs:
   release:
     runs-on: ubuntu-latest
     env:
-      NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
       RELEASING: ${{ github.event_name == 'push' }}
     steps:
       - uses: actions/checkout@v4
@@ -56,8 +57,8 @@ jobs:
           node-version: 22
           registry-url: https://registry.npmjs.org
 
-      - name: Install wasm-pack
-        run: npm install -g wasm-pack@0.15.1
+      - name: Install wasm-pack, and an npm new enough for trusted publishing (11.5.1 or later)
+        run: npm install -g wasm-pack@0.15.1 npm@11
 
       - name: Build the WebAssembly package
         run: wasm-pack build --target web --release --features wasm
@@ -87,10 +88,8 @@ jobs:
         run: gh release create "$GITHUB_REF_NAME" pkg/*.tgz pkg/aep_facts_bg.wasm --title "$GITHUB_REF_NAME" --notes-file notes.md
 
       - name: Publish to npm
-        if: env.RELEASING == 'true' && env.NPM_TOKEN != ''
+        if: env.RELEASING == 'true'
         working-directory: pkg
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: npm publish --access public --provenance
 
       - name: Keep the package from manual runs

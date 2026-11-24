@@ -200,7 +200,7 @@ cargo clippy --all-targets
 
 The **Release** workflow then checks the tag matches `Cargo.toml` and runs the tests and Clippy. It builds the WebAssembly package and creates the GitHub release, with the npm package (`.tgz`) and the `.wasm` attached and that version's changelog as the notes. Last, it publishes to npm.
 
-Publishing to npm needs an npm access token, saved as the repository secret `NPM_TOKEN`. Without it, everything else still runs and npm is skipped. Running the workflow by hand ("Run workflow" on the Actions tab) builds and checks without releasing; the package is kept as a download on the run.
+Publishing to npm uses npm's **trusted publishing**: npm trusts this repository's Release workflow, so there's no token to keep and no one-time code to type. It's set up once on npmjs.com (aep-facts → Settings → Trusted Publisher → GitHub Actions: repository `vigsdev/aep-facts`, workflow `release.yml`). Running the workflow by hand ("Run workflow" on the Actions tab) builds and checks without releasing; the package is kept as a download on the run.
 
 ## Where it came from
 
