@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1 (2026-11-25)
+
+- npm package: the repository link in the form npm expects, plus homepage and issue links.
+- Published from the Release workflow through npm's trusted publishing, with provenance.
+
 ## 0.1.0 (2026-11-24)
 
 First version, split out of [Murre](https://github.com/vigsdev/murre-app).

@@ -25,7 +25,7 @@ jobs:
     env:
       RELEASING: ${{ github.event_name == 'push' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - uses: dtolnay/rust-toolchain@stable
         with:
@@ -52,7 +52,7 @@ jobs:
           cargo clippy --all-targets -- -D warnings
           cargo clippy --target wasm32-unknown-unknown --features wasm -- -D warnings
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           registry-url: https://registry.npmjs.org
@@ -66,6 +66,9 @@ jobs:
       - name: Pack it for npm
         working-directory: pkg
         run: |
+          # wasm-pack's package.json: write the repository link the way npm wants it, and add where to report bugs.
+          npm pkg fix
+          npm pkg set bugs.url=https://github.com/vigsdev/aep-facts/issues
           npm pack
           ls -l
 
