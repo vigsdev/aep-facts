@@ -202,10 +202,6 @@ The **Release** workflow then checks the tag matches `Cargo.toml` and runs the t
 
 Publishing to npm uses npm's **trusted publishing**: npm trusts this repository's Release workflow, so there's no token to keep and no one-time code to type. It's set up once on npmjs.com (aep-facts → Settings → Trusted Publisher → GitHub Actions: repository `vigsdev/aep-facts`, workflow `release.yml`). Running the workflow by hand ("Run workflow" on the Actions tab) builds and checks without releasing; the package is kept as a download on the run.
 
-## Where it came from
-
-Split out of [Murre](https://github.com/vigsdev/murre-app), a local-first desktop app for After Effects projects. Murre uses it to show which After Effects saved each version, what changed between versions, and what an unscanned project needs.
-
 ## License
 
 [MIT](LICENSE).

@@ -7,7 +7,7 @@
 
 ## 0.1.0 (2026-11-24)
 
-First version, split out of [Murre](https://github.com/vigsdev/murre-app).
+First version.
 
 - Read the After Effects version and build that saved a project, Beta or not, Mac or Windows, and when it was created and saved.
 - Read the document ids that link a file to the one it was saved from (`lineage`).
